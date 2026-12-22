@@ -21,12 +21,9 @@ async fn on_ready(
     ready: &poise::serenity_prelude::Ready,
     framework: &poise::Framework<Data, Error>,
 ) -> Result<Data, Error> {
-    dbg!(ready);
-
+    // dbg!(ready);
     let guild_id = GUILD_ID.parse().expect("GUILD_ID must be numbers only");
-
     let guild_id = GuildId::new(guild_id);
-
     poise::builtins::register_in_guild(ctx, &framework.options().commands, guild_id).await?;
     info!(guild_id = %guild_id, "Bot {} is ready!", ready.user.tag());
     Ok(Data {})
@@ -34,18 +31,17 @@ async fn on_ready(
 
 async fn event_handler(
     _framework: poise::FrameworkContext<'_, Data, Error>,
-    event: &poise::serenity_prelude::FullEvent,
+    _event: &poise::serenity_prelude::FullEvent,
 ) -> Result<(), Error> {
-    dbg!(event.to_owned());
+    // dbg!(event.to_owned());
     Ok(())
 }
 
 fn prefix_options() -> poise::PrefixFrameworkOptions<Data, Error> {
     poise::PrefixFrameworkOptions {
-        prefix: Some("ns.".into()),
+        prefix: Some("s.".into()),
         additional_prefixes: vec![
             poise::Prefix::Literal("?"),
-            poise::Prefix::Literal("!"),
             poise::Prefix::Literal("-"),
             poise::Prefix::Literal("."),
         ],
