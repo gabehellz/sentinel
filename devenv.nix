@@ -13,5 +13,10 @@
       enable = true;
       settings.config-path = "./rustfmt.toml";
     };
+
+    clippy = {
+      enable = true;
+      settings.denyWarnings = true;
+    };
   };
 }

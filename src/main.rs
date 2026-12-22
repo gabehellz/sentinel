@@ -1,12 +1,9 @@
 use sentinel::start_client;
 
+const DISCORD_TOKEN: &str = dotenv::dotenv!("DISCORD_TOKEN");
+
 #[tokio::main]
 async fn main() {
-    dotenvy::dotenv().expect("Failed to load .env");
     tracing_subscriber::fmt::init();
-
-    let token =
-        std::env::var("DISCORD_TOKEN").expect("Expected DISCORD_TOKEN environment variable");
-
-    start_client(&token).await.unwrap();
+    start_client(DISCORD_TOKEN).await.unwrap();
 }

@@ -5,6 +5,8 @@ use tracing::info;
 
 mod commands;
 
+const GUILD_ID: &str = dotenv::dotenv!("GUILD_ID");
+
 pub struct Data {}
 
 pub type Error = Box<dyn std::error::Error + Send + Sync>;
@@ -21,10 +23,7 @@ async fn on_ready(
 ) -> Result<Data, Error> {
     dbg!(ready);
 
-    let guild_id = std::env::var("GUILD_ID")
-        .expect("Expected GUILD_ID environment variable")
-        .parse()
-        .expect("GUILD_ID must be numbers only");
+    let guild_id = GUILD_ID.parse().expect("GUILD_ID must be numbers only");
 
     let guild_id = GuildId::new(guild_id);
 
